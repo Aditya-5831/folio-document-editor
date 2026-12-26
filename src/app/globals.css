@@ -1,26 +1,831 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tiptap {
+    /* Link styles */
+    a {
+      @apply text-blue-600;
+      cursor: pointer;
+  
+      &:hover {
+        @apply underline;
+      }
+    }
+
+    
+  /* Image-specific styling */
+  img {
+    display: block;
+    height: auto;
+    margin: 1.5rem 0;
+    max-width: 100%;
+
+    &.ProseMirror-selectednode {
+      outline: 3px solid var(--primary);
+    }
+  }
+
+
+   /* Table-specific styling */
+   table {
+    border-collapse: collapse;
+    margin: 0;
+    overflow: hidden;
+    table-layout: fixed;
+    width: 100%;
+
+    &[data-no-border] {
+      td,
+      th {
+        border: none;
+      }
+    }
+
+    td,
+    th {
+      border: 1px solid black;
+      box-sizing: border-box;
+      min-width: 1em;
+      padding: 6px 8px;
+      position: relative;
+      vertical-align: top;
+
+      > * {
+        margin-bottom: 0;
+      }
+    }
+
+    th {
+      background-color: #c7c7c7;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .selectedCell:after {
+      background: #959596;
+      content: '';
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      position: absolute;
+      z-index: 2;
+    }
+
+    .column-resize-handle {
+      background-color: var(--primary);
+      bottom: -2px;
+      pointer-events: none;
+      position: absolute;
+      right: -2px;
+      top: 0;
+      width: 4px;
+    }
+  }
+
+  .tableWrapper {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+
+  &.resize-cursor {
+    cursor: ew-resize;
+    cursor: col-resize;
+  }
+
+   /* Heading styles */
+   h1,
+   h2,
+   h3,
+   h4,
+   h5,
+   h6 {
+     line-height: 1.1;
+     margin-top: 2.5rem;
+     text-wrap: pretty;
+   }
+ 
+   h1,
+   h2 {
+     margin-top: 3.5rem;
+     margin-bottom: 1.5rem;
+   }
+ 
+   h1 {
+     font-size: 1.4rem;
+   }
+ 
+   h2 {
+     font-size: 1.2rem;
+   }
+ 
+   h3 {
+     font-size: 1.1rem;
+   }
+ 
+   h4,
+   h5,
+   h6 {
+     font-size: 1rem;
+   }
+
+   
+  /* List styles */
+ul,
+ol {
+  padding: 0 1rem;
+  margin: 1.25rem 1rem 1.25rem 0.4rem;
+}
+
+ul li {
+  list-style: disc;
+
+  p {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+  }
+ }
+
+ ol li {
+  list-style-type: decimal;
+
+  p {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+  }
+ }
+
+  /* Task list specific styles */
+  ul[data-type='taskList'] {
+    list-style: none;
+    margin-left: 0;
+    padding: 0;
+
+    li {
+      align-items: flex-start;
+      display: flex;
+
+      > label {
+        flex: 0 0 auto;
+        margin-right: 0.5rem;
+        user-select: none;
+      }
+
+      > div {
+        flex: 1 1 auto;
+      }
+    }
+
+    input[type='checkbox'] {
+      cursor: pointer;
+    }
+
+    ul[data-type='taskList'] {
+      margin: 0;
+    }
+  }
+}
+
+
+/* For mobile */
+.floating-threads {
+  display: none;
+}
+
+/* For desktop */
+.anchored-threads {
+  display: block;
+  max-width: 300px;
+  width: 100%;
+  position: absolute;
+  right: 12px;
+}
+
+@media (max-width: 640px) {
+  .floating-threads {
+    display: block;
+  }
+
+  .anchored-threads {
+    display: none;
+  }
+}
+
+div[data-radix-popper-content-wrapper]{
+  z-index: 50 !important;
+}
+
+
+
+/* Software proposal cover */
+.software-proposal-cover {
+  position: relative;
+  width: 400px;
+  min-height: 517px;
+  background: white;
+  padding: 150px 40px 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.software-proposal-cover__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  background: #006d77;
+}
+
+.software-proposal-cover, .corner {
+  background: white;
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-top-left-radius: 100%;
+}
+
+.software-proposal-cover__title {
+  margin-top: 150px !important;
+  color: #006d77;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.software-proposal-cover__title p:nth-child(4){
+  margin-top: 150px;
+  text-transform: uppercase;
+  font-size: 16px !important;
+  color: #666666 !important;
+  letter-spacing: 0.5px;
+}
+
+.software-proposal-cover__title p:nth-child(7){
+  margin-top: 25px !important;
+  text-transform: uppercase;
+  font-size: 16px !important;
+  color: #666666 !important;
+  letter-spacing: 0.5px;
+}
+
+.software-proposal-cover__title p:nth-child(n + 5){
+  margin-top: 10px;
+}
+
+.software-proposal-cover__title p:nth-child(n + 4) {
+  color: #373636;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+
+/* Project proposal cover */
+.project-proposal-cover {
+  width: 400px;
+  min-height: 517px;
+  padding: 0;
+  background: white;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-proposal-cover__art {
+  width: 400px;
+  height: 250px;
+  overflow: hidden;
+}
+
+.project-proposal-cover__art svg {
+  display: block;
+  width: 400px;
+  height: 250px;
+}
+
+.project-proposal-cover__content {
+  padding: 0 50px 30px;
+}
+
+.project-proposal-cover__content h1 {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #5D4037;
+  margin: 30px 0 20px;
+  line-height: 1.2;
+}
+
+.project-proposal-cover__content p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #666666;
+  margin: 0 0 10px;
+  line-height: 20px;
+}
+
+.project-proposal-cover__content h1 + p {
+  margin-bottom: 40px;
+}
+
+/* Business letter cover */
+
+.business-letter-cover {
+  position: relative;
+  width: 400px;
+  min-height: 517px;
+  padding: 30px 40px;
+  background: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #2c3e50;
+  font-size: 10px;
+}
+
+.business-letter-cover__content {
+  position: relative;
+  z-index: 1;
+}
+
+.business-letter-cover__content h2 {
+  margin: 0;
+  padding: 0 0 5px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #1e3d59;
+  border-bottom: 1px solid rgba(30, 61, 89, 0.5);
+}
+
+/* Company contact details */
+.business-letter-cover__content h2 ~ p:nth-of-type(-n + 4) {
+  margin: 10px 0;
+  padding-left: 15px;
+  font-size: 10px;
+  color: #2c3e50;
+  line-height: 5px;
+}
+
+/* Teal contact icons */
+.business-letter-cover__content h2 ~ p:nth-of-type(-n + 4)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #17a2b8;
+  opacity: 0.7;
+}
+
+/* Date */
+.business-letter-cover__content p:nth-of-type(5) {
+  display: table;
+  margin: 25px 0;
+  padding: 5px 8px;
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+/* Greeting */
+.business-letter-cover__content p:nth-of-type(6) {
+  margin: 30px 0 20px;
+}
+
+/* Body */
+.business-letter-cover__content p:nth-of-type(n + 7):nth-of-type(-n + 11) {
+  position: relative;
+  margin: 0 0 25px;
+  padding-left: 10px;
+  line-height: 15px;
+}
+
+/* Teal left border */
+.business-letter-cover__content p:nth-of-type(7)::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: -15px;
+  width: 2px;
+  height: 150px;
+  background: #17a2b8;
+  opacity: 0.3;
+}
+
+/* Closing */
+.business-letter-cover__content p:nth-of-type(12) {
+  margin-top: 30px;
+}
+
+/* Signature */
+.business-letter-cover__content p:nth-of-type(13) {
+  display: table;
+  margin-top: 30px;
+  padding: 10px 8px;
+  background: #f8f9fa;
+  border-radius: 3px;
+  color: #1e3d59;
+  font-weight: bold;
+}
+
+/* Bottom line */
+.business-letter-cover::after {
+  content: "";
+  position: absolute;
+  bottom: 47px;
+  left: 40px;
+  width: 320px;
+  height: 1px;
+  background: #1e3d59;
+  opacity: 0.2;
+}
+
+/* Resume cover */
+
+/* Resume Page */
+.resume-template-cover {
+  width: 400px;
+  min-height: 517px;
+  background: white;
+  box-sizing: border-box;
+  padding: 25px 40px 20px;
+  font-family: Arial, sans-serif;
+  color: #000000;
+  overflow: hidden;
+}
+
+.resume-template-cover__content {
+  width: 100%;
+}
+
+/* Hello */
+.resume-template-cover__content p:first-child {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ff0000;
+}
+
+/* Name */
+.resume-template-cover__content p:nth-child(2) {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000000;
+}
+
+/* Contact details */
+.resume-template-cover__content p:nth-child(n + 3):nth-child(-n + 6) {
+  margin: 0 0 4px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+/* Section Headings */
+.resume-template-cover__content h2 {
+  margin: 25px 0 10px;
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: bold;
+  color: #ff0000;
+}
+
+/* Skills Description */
+.resume-template-cover__content h2:first-of-type + p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Experience Dates */
+.resume-template-cover__content h2:nth-of-type(2) + p {
+  margin: 0 0 5px;
+  font-size: 10px;
+  color: #666666;
+}
+
+/* Company Name */
+.resume-template-cover__content h2:nth-of-type(2) + p + p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Job Title */
+.resume-template-cover__content p strong {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* Keep achievement and bullet point text black */
+.resume-template-cover__content ul,
+.resume-template-cover__content li,
+.resume-template-cover__content li p {
+  color: #000000 !important;
+  font-size: 13px !important;
+  font-weight: normal !important;
+}
+
+/* Keep resume section headings red */
+.resume-template-cover__content h2 {
+  color: #ff0000 !important;
+}
+
+/* Education */
+.resume-template-cover__content h2:nth-of-type(3) + p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* Awards */
+.resume-template-cover__content h2:nth-of-type(4) + p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Editor cursor */
+.resume-template-cover__content p,
+.resume-template-cover__content h2,
+.resume-template-cover__content li {
+  outline: none;
+}
+
+
+/* Cover letter */
+
+.cover-letter {
+  width: 400px;
+  min-height: 517px;
+  padding: 25px 40px 37px;
+  background: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #000000;
+}
+
+.cover-letter__content {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #000000;
+}
+
+/* Your Name */
+.cover-letter__content h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 5px;
+  line-height: 20px;
+  color: #000000;
+}
+
+/* Contact information */
+.cover-letter__content p {
+  font-size: 12px;
+  line-height: 15px;
+  margin: 0;
+  color: #000000;
+}
+
+/* Date */
+.cover-letter__content p:nth-of-type(5) {
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+/* Recipient */
+.cover-letter__content p:nth-of-type(6) {
+  margin-top: 0;
+}
+
+/* Greeting */
+.cover-letter__content p:nth-of-type(10) {
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+/* Editable letter body */
+.cover-letter__content p:nth-of-type(n + 11):nth-of-type(-n + 15) {
+  min-height: 19px;
+  border-bottom: 1px solid #cccccc;
+  line-height: 19px;
+  margin-bottom: 0;
+}
+
+/* Closing */
+.cover-letter__content p:nth-of-type(16) {
+  margin-top: 55px;
+}
+
+/* Signature */
+.cover-letter__content p:nth-of-type(17) {
+  margin-top: 35px;
+}
+
+/* Fan Letter */
+.letter {
+  width: 400px;
+  min-height: 517px;
+  padding: 0;
+  background: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.letter__content {
+  padding: 20px 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.letter__content h2 {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 20px;
+  color: #000000;
+  margin: 0;
+}
+
+/* Date */
+.letter__content p:first-of-type {
+  font-size: 12px;
+  color: #ff4444;
+  margin: 0;
+  line-height: 20px;
+}
+
+/* Greeting */
+.letter__content h3 {
+  font-size: 23px;
+  font-weight: normal;
+  color: #000000;
+  margin: 25px 0 30px;
+  line-height: 26px;
+}
+
+/* Opening */
+.letter__content h4 {
+  font-size: 15px;
+  font-weight: bold;
+  color: #000000;
+  margin: 0 0 25px;
+  line-height: 20px;
+}
+
+/* Body */
+.letter__content p:nth-of-type(n + 2):nth-of-type(-n + 7) {
+  font-size: 12px;
+  color: #666666;
+  line-height: 15px;
+  margin: 0 0 15px;
+}
+
+/* Closing */
+.letter__content p:nth-of-type(8) {
+  font-size: 12px;
+  color: #000000;
+  margin-top: 40px;
+}
+
+/* Signature */
+.letter__content p:nth-of-type(9) {
+  font-size: 12px;
+  color: #000000;
+  margin-top: 25px;
 }
