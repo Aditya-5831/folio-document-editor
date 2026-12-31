@@ -20,8 +20,10 @@ type User = {
 };
 
 export function Room({ children }: { children: ReactNode }) {
-  const params = useParams<{ documentId?: string }>();
-  const documentId = params?.documentId;
+  const params = useParams();
+
+  const documentId =
+    typeof params.documentId === "string" ? params.documentId : undefined;
 
   const [users, setUsers] = useState<User[]>([]);
 
@@ -41,8 +43,8 @@ export function Room({ children }: { children: ReactNode }) {
     fetchUsers();
   }, [fetchUsers]);
 
-  if (!documentId || typeof documentId !== "string") {
-    return <FullscreenLoader label="Loading room..." />;
+  if (!documentId) {
+    return <FullscreenLoader label="Loading document..." />;
   }
 
   return (
@@ -50,10 +52,13 @@ export function Room({ children }: { children: ReactNode }) {
       throttle={16}
       authEndpoint={async () => {
         const endpoint = "/api/liveblocks-auth";
-        const room = documentId as Id<"documents">;
+        const room = params.documentId as Id<"documents">;
 
         const response = await fetch(endpoint, {
           method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify({ room }),
         });
 
@@ -96,7 +101,6 @@ export function Room({ children }: { children: ReactNode }) {
     >
       <RoomProvider
         id={documentId}
-        key={documentId}
         initialStorage={{
           leftMargin: LEFT_MARGIN_DEFALUT,
           rightMargin: RIGHT_MARGIN_DEFALUT,

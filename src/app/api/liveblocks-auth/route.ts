@@ -2,7 +2,6 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { Liveblocks } from "@liveblocks/node";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../../convex/_generated/api";
-import { Id } from "../../../../convex/_generated/dataModel";
 
 const liveblocks = new Liveblocks({
   secret: process.env.LIVEBLOCKS_SECRET_KEY!,
@@ -10,27 +9,27 @@ const liveblocks = new Liveblocks({
 
 const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
-export async function POST(request: Request) {
-  const { orgId } = await auth();
+export async function POST(req: Request) {
+  const { orgId, sessionClaims } = await auth();
 
-  if (!orgId) {
+  if (!sessionClaims) {
     return new Response("Unauthorized", { status: 401 });
   }
 
   const user = await currentUser();
 
   if (!user) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("User not found", { status: 401 });
   }
 
-  const { room } = await request.json();
+  const { room } = await req.json();
 
   const document = await convex.query(api.documents.getById, {
-    id: room as Id<"documents">,
+    id: room,
   });
 
   if (!document) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("Document not found", { status: 404 });
   }
 
   const isOwner = document.ownerId === user.id;
@@ -39,7 +38,9 @@ export async function POST(request: Request) {
   );
 
   if (!isOwner && !isOrganizationMember) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("You do not have access to this document", {
+      status: 403,
+    });
   }
 
   const name =
